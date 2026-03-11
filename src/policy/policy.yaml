@@ -1,0 +1,15 @@
+operations:
+  analysis:
+    email: pseudonymize
+    ip_address: pseudonymize
+    phone: redact
+
+  export:
+    email: redact
+    ip_address: redact
+    phone: redact
+
+override_rules:
+  allow_override: true
+  restricted_entities:
+    - credit_card
