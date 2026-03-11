@@ -5,9 +5,9 @@ class Redact(Sanitizer):
 
     def __init__(self):
         super().__init__()
-        pass
 
 
 
-    def redact(self, text):
-        return text
+    def redact(self, text: str, value: str, label: str) -> str:
+       
+        return text.replace(value, label.upper())
