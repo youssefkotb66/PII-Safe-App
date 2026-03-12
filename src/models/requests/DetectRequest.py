@@ -3,5 +3,5 @@ from pydantic import BaseModel
 
 class DetectRequest(BaseModel):
 
-    input: str
+    text: str
     args: list[str]

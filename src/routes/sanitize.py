@@ -1,28 +1,32 @@
-from fastapi import FastAPI, APIRouter
-from controllers import SanitizationController, DetectionController
-from models import SanitizerResponse, SanitizerRequest
-from config import Settings, get_settings
+from fastapi import FastAPI, APIRouter, Depends, HTTPException
+from models.responses import SanitizerResponse
+from models.requests import SanitizerRequest
+from dependencies import get_pipeline
+from pipeline import PipeLine
 
 sanitize_router = APIRouter(
     prefix="/pii-safe"
 )
 
-app_settings: Settings = get_settings()
-sanitization_controller = SanitizationController(app_settings.POLICY_FILE)
 
 @sanitize_router.post("/sanitize")
-def sanitize_pii(request: SanitizerRequest) -> SanitizerResponse:
+def sanitize(request: SanitizerRequest,
+                 pipeline: PipeLine = Depends(get_pipeline)) -> SanitizerResponse:
     
-    text = request.text
-    operation = request.operation
-    entities = request.entities
-    args = request.args
-    sanitized_text = sanitization_controller.sanitize(text, entities, operation)
+    try:
+        text = request.text
+        operation = request.operation
+        args = request.args
 
+        result = pipeline.process(text, operation, args)
 
-    response = SanitizerResponse(sanitized_text=sanitized_text, 
-                                 entities=entities,
-                                 risk_score=[])
-    
-
-    return response
+        return SanitizerResponse(
+            sanitized_text=result["sanitized_text"],
+            entities=result["entities"],
+            risk_score=result["risk_score"]
+        )
+    except Exception as e:
+        raise HTTPException(
+            status_code=500,
+            detail=str(e)
+        )

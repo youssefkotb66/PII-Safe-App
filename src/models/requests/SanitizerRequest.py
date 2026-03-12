@@ -5,5 +5,4 @@ class SanitizerRequest(BaseModel):
 
     text: str
     operation: str
-    entities: list
-    args: list[str]
+    args: dict

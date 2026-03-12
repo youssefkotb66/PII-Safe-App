@@ -1,5 +1,6 @@
 from .BaseController import BaseController
-from detection import RegexDetection, SpacyDetection
+from core.detection import RegexDetection, SpacyDetection
+
 class DetectionController(BaseController):
     def __init__(self):
         super().__init__()
@@ -7,11 +8,11 @@ class DetectionController(BaseController):
         self.detectors = [RegexDetection(), SpacyDetection()]
 
 
-    def detect_ner(self, input: str):
+    def detect_ner(self, text: str):
 
         entities = []
 
         for detector in self.detectors:
-            entities.append(detector.detect(input))
+            entities.append(detector.detect(text))
 
         return entities

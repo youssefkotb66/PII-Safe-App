@@ -5,6 +5,7 @@ class Settings(BaseSettings):
     APP_NAME: str
     APP_VERSION: str
     POLICY_FILE: str
+    SECRET_KEY:str
     
     class Config:
         env_file = ".env"

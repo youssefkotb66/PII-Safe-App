@@ -1,6 +1,7 @@
 from .BaseController import BaseController
-from sanitization import Pseudonymizer, Redact
-from policy import PolicyEngine
+from core.sanitization import Pseudonymizer, Redact
+from core.policy import PolicyEngine
+
 
 class SanitizationController(BaseController):
 
@@ -10,9 +11,9 @@ class SanitizationController(BaseController):
         self.pseudonymizer = Pseudonymizer()
         self.redact = Redact()
 
-    def sanitize(self, text: str, entities: list, operation: str):
+    def sanitize(self, text: str, entities: list, operation: str, user_args: dict = None):
         for entity in entities:
-            action = self.policy_engine.decide(operation, entity["label"])
+            action = self.policy_engine.decide(operation, entity["label"].lower())
 
 
             if action == "redact":
