@@ -13,7 +13,7 @@ class SanitizationController(BaseController):
 
     def sanitize(self, text: str, entities: list, operation: str, user_args: dict = None):
         for entity in entities:
-            action = self.policy_engine.decide(operation, entity["label"].lower())
+            action = self.policy_engine.decide(operation, entity["label"])
 
 
             if action == "redact":

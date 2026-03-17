@@ -18,7 +18,7 @@ class RegexDetection(Detection):
 
                 entities.append({
                     "text": match.group(),
-                    "label": label,
+                    "label": label.lower(),
                     "start": match.start(),
                     "end": match.end()
                 })

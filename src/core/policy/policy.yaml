@@ -1,14 +1,14 @@
 operations:
   analysis:
     email: pseudonymize
-    ip_address: pseudonymize
+    ip: pseudonymize
     phone: redact
     person: pseudonymize
   export:
     email: redact
-    ip_address: redact
+    ip: redact
     phone: redact 
-    person: pseudonymizes
+    person: pseudonymize
 
 override_rules:
   allow_override: true

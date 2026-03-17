@@ -16,7 +16,7 @@ class SpacyDetection(Detection):
         for ent in doc.ents:
             entities.append({
                 "text": ent.text,
-                "label": ent.label_,
+                "label": ent.label_.lower(),
                 "start": ent.start_char,
                 "end": ent.end_char
             })
